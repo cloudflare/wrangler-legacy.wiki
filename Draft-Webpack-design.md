@@ -113,9 +113,6 @@ When using a multi-script design and an external router, the workerspace will en
 To mitigate that, we should think about an [entrypoint](#entrypoint) that takes advantage of Webpack's DCE (aka static routing). For example;
 
 ```js
-import app1 from "./app1"
-import app2 from "./app2"
-
 const deployedAtRouted = process.env.ROUTE;
 
 addEventListener('fetch', async (event) => {
@@ -138,4 +135,4 @@ When running `wrangler generate x`, we can edit the root `webpack.config.js` usi
 
 ### Rust-only projects
 
-TODO: how they fit into the Webpack design?
+"rust-only" is a user perception; wasm-bindgen will generate a JS entrypoint behind the scenes that Webpack bundle.
